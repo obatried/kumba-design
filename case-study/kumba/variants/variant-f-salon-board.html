@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kumba — Variant F — Salon Notice Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ede8df;
+    --paper-2:#e3ddd0;
+    --ink:#1c1a17;
+    --ink-2:#46423a;
+    --ink-3:#7a7468;
+    --moss:#2e3d2c;
+    --moss-2:#3d5039;
+    --ochre:#b9892b;
+    --rule:#c8c0ad;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.005em}
+  .tight{font-family:"Inter Tight","Inter",sans-serif;letter-spacing:-.025em}
+  .topbar{border-bottom:1.5px solid var(--ink);padding:16px 40px;display:flex;justify-content:space-between;align-items:center;background:var(--paper)}
+  .word{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
+  .word sup{font-size:10px;font-weight:500;color:var(--ink-3);margin-left:6px;letter-spacing:0;vertical-align:top;position:relative;top:4px}
+  .topright{display:flex;gap:28px;align-items:center;font-size:12px;color:var(--ink-2)}
+  .pill{background:var(--moss);color:var(--paper);padding:6px 12px;font-size:11px;font-weight:600;letter-spacing:.02em;border-radius:0}
+  .grid{display:grid;grid-template-columns:8fr 4fr;gap:0;border-bottom:1.5px solid var(--ink)}
+  .hero{padding:72px 56px 56px;border-right:1.5px solid var(--ink);position:relative}
+  .meta-top{display:flex;gap:0;margin-bottom:40px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--ink-2)}
+  .meta-top div{padding:10px 16px;border-right:1px solid var(--rule)}
+  .meta-top div:last-child{border-right:0;margin-left:auto;color:var(--moss);font-weight:600}
+  h1{font-family:"Inter Tight",sans-serif;font-size:120px;font-weight:700;line-height:.92;letter-spacing:-.045em;color:var(--ink);max-width:9ch}
+  h1 .e{color:var(--ochre);font-style:italic;font-weight:600}
+  .lede{margin-top:36px;font-size:18px;line-height:1.55;color:var(--ink-2);max-width:48ch;font-weight:400}
+  .chips{margin-top:36px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:11px;font-weight:500;letter-spacing:.02em;padding:7px 12px;border:1px solid var(--ink);color:var(--ink);background:transparent}
+  .chip.fill{background:var(--ink);color:var(--paper)}
+  .panel{background:var(--moss);color:var(--paper);padding:56px 40px;display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+  .panel .pretag{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,232,223,.55);margin-bottom:24px}
+  .panel h2{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.025em;color:var(--paper);margin-bottom:18px}
+  .panel h2 em{font-style:italic;color:var(--ochre);font-weight:500}
+  .panel .who{font-size:14px;line-height:1.6;color:rgba(237,232,223,.78);margin-bottom:32px}
+  form{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+  form .row{display:flex;border:1px solid var(--paper);background:transparent}
+  form input{flex:1;border:0;background:transparent;color:var(--paper);font-family:"Inter",sans-serif;font-size:14px;padding:14px 16px;outline:none}
+  form input::placeholder{color:rgba(237,232,223,.55)}
+  form button{border:0;background:var(--paper);color:var(--moss);font-family:"Inter",sans-serif;font-size:13px;font-weight:600;padding:0 22px;letter-spacing:.01em;cursor:pointer}
+  form button:hover{background:var(--ochre);color:var(--ink)}
+  form .terms{font-size:11px;color:rgba(237,232,223,.55);font-weight:400}
+  .ledger{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--ink)}
+  .ledger .cell{padding:32px 32px;border-right:1px solid var(--rule);background:var(--paper)}
+  .ledger .cell:last-child{border-right:0}
+  .ledger .num{font-family:"Inter Tight",sans-serif;font-size:48px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+  .ledger .num em{font-style:italic;color:var(--ochre);font-weight:500}
+  .ledger .lab{margin-top:10px;font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--ink-2);max-width:24ch}
+  .notice{padding:40px 56px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;border-bottom:1.5px solid var(--ink)}
+  .notice h3{font-family:"Inter Tight",sans-serif;font-size:18px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin-bottom:10px}
+  .notice p{font-size:14px;line-height:1.6;color:var(--ink-2)}
+  footer{padding:18px 40px;display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+  @media (max-width:980px){
+    .grid{grid-template-columns:1fr}
+    .hero{border-right:0;border-bottom:1.5px solid var(--ink);padding:32px 24px}
+    .panel{padding:32px 24px}
+    h1{font-size:60px}
+    .ledger{grid-template-columns:repeat(2,1fr)}
+    .ledger .cell{padding:20px}
+    .ledger .num{font-size:32px}
+    .notice{grid-template-columns:1fr;padding:24px;gap:24px}
+    .topbar{padding:12px 24px}
+    .topright{display:none}
+    footer{padding:14px 24px;flex-direction:column;gap:6px}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="word">Kumba<sup>™</sup></div>
+  <div class="topright">
+    <span>Spring 2026 Cohort</span>
+    <span class="pill">Founding rate · $49/mo</span>
+  </div>
+</div>
+
+<section class="grid">
+  <div class="hero">
+    <div class="meta-top tight">
+      <div>No. 01</div>
+      <div>The working room</div>
+      <div>By invitation</div>
+      <div>Cohort: open</div>
+    </div>
+    <h1 class="tight">AI for the people <span class="e">already</span> doing the work.</h1>
+    <p class="lede">A small, working community for non-engineers in finance, consulting, and law. People who live in Excel and slide decks and never planned to learn to code. Built so you can stop reading about this and start using it.</p>
+    <div class="chips">
+      <span class="chip fill">Investment Banking</span>
+      <span class="chip">Private Equity</span>
+      <span class="chip">Consulting</span>
+      <span class="chip">Big Law</span>
+      <span class="chip">Product</span>
+      <span class="chip">Operators</span>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div>
+      <div class="pretag">Membership · founding</div>
+      <h2 class="tight">Reserve a seat <em>at the founding rate.</em></h2>
+      <p class="who">Admittance in waves. We will write back within the week. No course, no upsell, no scroll.</p>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Added'">
+      <div class="row">
+        <input type="email" placeholder="you@firm.com" required />
+        <button type="submit">Request seat</button>
+      </div>
+      <div class="terms">$49 / month at the founding rate. Cancel anytime.</div>
+    </form>
+  </aside>
+</section>
+
+<section class="ledger">
+  <div class="cell">
+    <div class="num tight">15<em>K</em></div>
+    <div class="lab">Newsletter readers at The Warm Intro</div>
+  </div>
+  <div class="cell">
+    <div class="num tight">100<em>K+</em></div>
+    <div class="lab">Across socials, mostly working professionals</div>
+  </div>
+  <div class="cell">
+    <div class="num tight">$49</div>
+    <div class="lab">Founding monthly rate, locked for the cohort</div>
+  </div>
+  <div class="cell">
+    <div class="num tight">01</div>
+    <div class="lab">Run by Oba, ex-finance, Stanford GSB deferred</div>
+  </div>
+</section>
+
+<section class="notice">
+  <div>
+    <h3 class="tight">Who it is for</h3>
+    <p>Analysts, associates, consultants, lawyers, and operators who are already trusted with real work and want to stop watching this AI moment from the sideline.</p>
+  </div>
+  <div>
+    <h3 class="tight">What you get</h3>
+    <p>A weekly working room. Real workflows from real desks. Templates that hold up to a Monday morning. People you would already want to know.</p>
+  </div>
+  <div>
+    <h3 class="tight">Who it is not for</h3>
+    <p>Engineers shipping production AI. People looking for a course. Anyone who wants the words "transform your life" anywhere near their inbox.</p>
+  </div>
+</section>
+
+<footer>
+  <div>Kumba · From Oba · joinkumba.com</div>
+  <div>The Warm Intro · Stanford GSB deferred · ex-finance</div>
+</footer>
+</body>
+</html>

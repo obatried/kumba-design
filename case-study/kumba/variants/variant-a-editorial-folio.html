@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kumba — Variant A — Editorial Folio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe6;
+    --paper-2:#ebe4d6;
+    --ink:#1a1714;
+    --ink-2:#3a342c;
+    --ink-3:#6b6256;
+    --rule:#c9bfae;
+    --accent:#7a3b2e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-feature-settings:"onum","kern","liga";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .ui{font-family:"Inter",system-ui,sans-serif;font-feature-settings:"ss01","cv11"}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 56px}
+  header{padding:32px 0;border-bottom:1px solid var(--rule)}
+  .masthead{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+  .wordmark{font-weight:600;font-size:22px;letter-spacing:-.01em}
+  .wordmark em{font-style:italic;font-weight:500;color:var(--ink-3)}
+  .top-meta{font-family:"Inter",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .top-meta span{margin:0 14px}
+  .grid{display:grid;grid-template-columns:1fr 7fr 3fr;gap:48px;padding:64px 0 48px;border-bottom:1px solid var(--rule)}
+  .rail{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);writing-mode:vertical-rl;transform:rotate(180deg);align-self:start;margin-top:8px}
+  .lede h1{font-family:"Source Serif 4",serif;font-weight:500;font-size:78px;line-height:1.02;letter-spacing:-.022em;color:var(--ink)}
+  .lede h1 em{font-style:italic;color:var(--accent);font-weight:400}
+  .dek{margin-top:28px;font-size:21px;line-height:1.55;color:var(--ink-2);max-width:32em}
+  .dek::first-letter{initial-letter:2 2;font-weight:600;color:var(--accent);margin-right:8px;font-family:"Source Serif 4",serif}
+  .meta{font-family:"Inter",sans-serif;font-size:12px;color:var(--ink-3);align-self:start;padding-top:14px;border-top:1px solid var(--rule);text-align:right}
+  .meta dt{text-transform:uppercase;letter-spacing:.14em;font-size:10px;margin-bottom:4px}
+  .meta dd{font-size:14px;color:var(--ink);margin-bottom:18px;font-feature-settings:"onum","tnum"}
+  .meta dd em{font-family:"Source Serif 4",serif;font-style:italic;color:var(--ink-2);font-weight:400}
+  .form-row{padding:36px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 7fr 3fr;gap:48px;align-items:center}
+  .form-row .label{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);align-self:center}
+  form{display:flex;gap:0;border:1px solid var(--ink);background:var(--paper)}
+  input[type=email]{flex:1;border:0;background:transparent;padding:16px 18px;font-family:"Inter",sans-serif;font-size:15px;color:var(--ink);outline:none}
+  input::placeholder{color:var(--ink-3)}
+  button{border:0;background:var(--ink);color:var(--paper);padding:0 24px;font-family:"Inter",sans-serif;font-size:13px;letter-spacing:.04em;cursor:pointer}
+  button:hover{background:var(--accent)}
+  .form-note{font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-3);text-align:right;font-style:italic}
+  .body-grid{display:grid;grid-template-columns:1fr 7fr 3fr;gap:48px;padding:56px 0}
+  article{font-size:17px;line-height:1.65;color:var(--ink-2);column-count:2;column-gap:36px;column-rule:1px solid var(--rule)}
+  article h2{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px;column-span:all}
+  article p{margin-bottom:14px;text-indent:1.2em}
+  article p:first-of-type{text-indent:0}
+  aside{font-family:"Inter",sans-serif;font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:14px}
+  aside h3{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+  aside ul{list-style:none}
+  aside li{padding:10px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;font-feature-settings:"onum","tnum"}
+  aside li span:last-child{color:var(--ink);font-family:"Source Serif 4",serif;font-style:italic}
+  footer.colophon{border-top:1px solid var(--ink);padding:28px 0;display:flex;justify-content:space-between;font-family:"Inter",sans-serif;font-size:11px;letter-spacing:.04em;color:var(--ink-3)}
+  footer.colophon em{font-family:"Source Serif 4",serif;font-style:italic;color:var(--ink-2);font-weight:400}
+  .folio{font-family:"Source Serif 4",serif;font-style:italic;color:var(--ink-3)}
+  @media (max-width:880px){
+    .wrap{padding:0 24px}
+    .grid,.body-grid,.form-row{grid-template-columns:1fr;gap:24px}
+    .rail{display:none}
+    .meta{text-align:left}
+    .lede h1{font-size:48px}
+    article{column-count:1}
+    .form-note{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="masthead">
+      <div class="wordmark">Kumba <em>· a working community</em></div>
+      <div class="top-meta ui">Vol. I<span>·</span>No. 1<span>·</span>Founders' Edition</div>
+    </div>
+  </header>
+
+  <section class="grid">
+    <div class="rail">Issue 01 — Spring Twenty Twenty Six</div>
+    <div class="lede">
+      <h1>AI for people who <em>live in Excel.</em></h1>
+      <p class="dek">A small, working community for analysts, associates, consultants, lawyers, and operators who never planned to learn to code, but want to stop watching the rest of the world pull ahead. Built for the people the AI conversation forgot.</p>
+    </div>
+    <dl class="meta ui">
+      <dt>Membership</dt><dd>$49 <em>per month, founding rate</em></dd>
+      <dt>Roster</dt><dd>IB · PE · MBB · Big Law · PMs</dd>
+      <dt>Cohort opens</dt><dd>Spring 2026</dd>
+      <dt>From</dt><dd>Oba <em>· The Warm Intro</em></dd>
+    </dl>
+  </section>
+
+  <section class="form-row">
+    <div class="label ui">Reserve a seat</div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='You are on the list.'">
+      <input type="email" placeholder="you@firm.com" required />
+      <button type="submit">Request access</button>
+    </form>
+    <div class="form-note ui">By invitation, in waves.</div>
+  </section>
+
+  <section class="body-grid">
+    <div class="rail">Editor's Note</div>
+    <article>
+      <h2 class="ui">From the editor</h2>
+      <p>The smartest people I know in finance and law are watching this AI moment from the sidelines. They have the judgment. They do not have the time, the permission, or the patience for a Twitter feed full of prompt-engineering hustle.</p>
+      <p>Kumba is the room they would build for themselves if the day job left any room. Quiet, working, useful. We meet weekly. We share what we run. No one is selling you a course.</p>
+      <p>If you came from <em>The Warm Intro</em>, you already know the register. If you did not, you will recognize the people inside.</p>
+    </article>
+    <aside class="ui">
+      <h3>In this issue</h3>
+      <ul>
+        <li><span>Members</span><span>by invitation</span></li>
+        <li><span>Newsletter</span><span>15,000</span></li>
+        <li><span>Across socials</span><span>100,000</span></li>
+        <li><span>Founder rate</span><span>$49</span></li>
+        <li><span>Founder</span><span>Oba</span></li>
+      </ul>
+    </aside>
+  </section>
+
+  <footer class="colophon">
+    <div>© Kumba <em>· Set in Source Serif &amp; Inter</em></div>
+    <div>From Oba <em>· Stanford GSB deferred · ex-finance</em></div>
+  </footer>
+</div>
+</body>
+</html>

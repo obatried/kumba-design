@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kumba — Variant C — Members' Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GT+Sectra+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#efe7d6;
+    --cream-2:#e5dac3;
+    --oxblood:#5b1e1e;
+    --oxblood-2:#7a2a28;
+    --brass:#a07d2c;
+    --ink:#1a1410;
+    --ink-2:#4a3f33;
+    --rule:#c9b994;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:var(--ink);font-family:"EB Garamond",Garamond,serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"onum","kern","liga"}
+  .ui{font-family:"Inter",sans-serif;font-feature-settings:"ss01"}
+  body{background-image:radial-gradient(circle at 1px 1px,rgba(91,30,30,.08) 1px,transparent 0);background-size:6px 6px}
+  .page{max-width:1080px;margin:0 auto;padding:36px 56px;background:var(--cream);box-shadow:0 0 0 1px var(--rule),0 0 0 8px var(--cream),0 0 0 9px var(--rule);margin-top:32px;margin-bottom:32px}
+  .toprule{display:flex;justify-content:space-between;align-items:center;border-bottom:2px double var(--oxblood);padding-bottom:14px}
+  .crest{display:flex;align-items:center;gap:14px}
+  .seal{width:34px;height:34px;border:1.5px solid var(--oxblood);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"GT Sectra Display","EB Garamond",serif;font-size:14px;color:var(--oxblood);font-weight:500;letter-spacing:.04em}
+  .crest .name{font-family:"GT Sectra Display","EB Garamond",serif;font-size:20px;color:var(--oxblood);letter-spacing:.02em}
+  .crest .name em{font-style:italic;color:var(--ink-2);font-size:14px;font-weight:400;margin-left:6px}
+  .establish{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+  .establish span{color:var(--oxblood)}
+  .columns{display:grid;grid-template-columns:1.2fr 2.6fr 1.2fr;gap:48px;padding:64px 0 56px;border-bottom:1px solid var(--rule)}
+  .marg-l{font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-2);line-height:1.6}
+  .marg-l h4{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--oxblood);margin-bottom:10px;font-weight:500}
+  .marg-l p{margin-bottom:18px;font-family:"EB Garamond",serif;font-size:14px;font-style:italic;color:var(--ink-2);line-height:1.5}
+  .center h1{font-family:"GT Sectra Display","EB Garamond",serif;font-size:64px;line-height:1.04;color:var(--ink);font-weight:400;letter-spacing:-.01em;text-align:center}
+  .center h1 em{color:var(--oxblood);font-style:italic}
+  .ornament{text-align:center;color:var(--brass);font-size:22px;margin:24px 0;letter-spacing:1em;padding-left:1em}
+  .center .lede{text-align:center;font-size:18px;line-height:1.6;color:var(--ink-2);max-width:36ch;margin:0 auto}
+  .marg-r{font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-2)}
+  .stamp{border:1.5px solid var(--oxblood);padding:14px 16px;color:var(--oxblood);transform:rotate(-2deg);text-align:center;margin-bottom:16px}
+  .stamp .t{font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+  .stamp .n{font-family:"GT Sectra Display","EB Garamond",serif;font-size:22px;font-style:italic;margin:4px 0}
+  .stamp .s{font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+  .ledger{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+  .ledger dt{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin-bottom:3px}
+  .ledger dd{font-family:"GT Sectra Display","EB Garamond",serif;font-size:18px;color:var(--ink);margin-bottom:14px;font-feature-settings:"onum"}
+  .joinrow{padding:48px 0;border-bottom:1px solid var(--rule)}
+  .joinrow .label{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--oxblood);margin-bottom:14px;text-align:center}
+  form{display:flex;max-width:560px;margin:0 auto;border:1px solid var(--oxblood);background:var(--cream)}
+  input{flex:1;border:0;background:transparent;font-family:"EB Garamond",serif;font-size:17px;padding:16px 20px;color:var(--ink);outline:none;font-style:italic}
+  input::placeholder{color:var(--ink-2);opacity:.7}
+  button{border:0;background:var(--oxblood);color:var(--cream);font-family:"Inter",sans-serif;font-size:11px;padding:0 28px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+  button:hover{background:var(--oxblood-2)}
+  .joinrow .terms{text-align:center;margin-top:14px;font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-2);font-style:italic}
+  .footrule{padding:28px 0 12px;display:flex;justify-content:space-between;align-items:center;font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+  .footrule .ornament{font-size:14px;letter-spacing:.6em;padding-left:.6em;color:var(--brass);margin:0}
+  @media (max-width:880px){
+    .page{padding:24px;margin-top:0;margin-bottom:0;box-shadow:none}
+    .columns{grid-template-columns:1fr;gap:24px}
+    .center h1{font-size:38px}
+    .marg-l,.marg-r{order:3}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="toprule">
+    <div class="crest">
+      <div class="seal">K</div>
+      <div class="name">Kumba <em>· a members' room</em></div>
+    </div>
+    <div class="establish ui">Established <span>MMXXVI</span></div>
+  </div>
+
+  <section class="columns">
+    <div class="marg-l">
+      <h4>The Charter</h4>
+      <p>To gather a small, capable group of working professionals who would otherwise spend the AI moment alone, and to make the next year of their work materially better.</p>
+      <h4>The Room</h4>
+      <p>Analysts, associates, consultants, lawyers, product managers. People who live in Excel and slide decks and who are trusted with real money.</p>
+    </div>
+
+    <div class="center">
+      <h1>AI for people <em>who live in Excel.</em></h1>
+      <div class="ornament">· · ·</div>
+      <p class="lede">A small working community for the smartest non-engineers in finance, consulting, and law. Run by Oba. Founders are admitted in waves at the founding rate.</p>
+    </div>
+
+    <div class="marg-r">
+      <div class="stamp">
+        <div class="t">Founding</div>
+        <div class="n">$49 / mo</div>
+        <div class="s">In Waves</div>
+      </div>
+      <dl class="ledger">
+        <dt>Newsletter</dt><dd>15,000 readers</dd>
+        <dt>Reach</dt><dd>100,000+ following</dd>
+        <dt>Founder</dt><dd>Oba, ex-finance</dd>
+        <dt>Standing</dt><dd>Stanford GSB deferred</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="joinrow">
+    <div class="label ui">Petition for Membership</div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Received'">
+      <input type="email" placeholder="your work email, please" required />
+      <button type="submit">Submit</button>
+    </form>
+    <p class="terms">A reply within the week. Decline or accept, never neither.</p>
+  </section>
+
+  <div class="footrule">
+    <div>Set in Sectra &amp; Garamond</div>
+    <div class="ornament">❦ ❦ ❦</div>
+    <div>Vol. I · Folio 01</div>
+  </div>
+</div>
+</body>
+</html>

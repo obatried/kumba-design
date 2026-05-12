@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kumba — Landing Page Variants — Comparison Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-2:#141414;
+    --bg-3:#1c1c1c;
+    --ink:#f5f5f5;
+    --ink-2:#a3a3a3;
+    --ink-3:#666;
+    --rule:#2a2a2a;
+    --accent:#d4a142;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+  .serif{font-family:"Source Serif 4",Georgia,serif}
+  header{padding:32px 40px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);z-index:10}
+  .head-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px}
+  .title{font-size:22px;font-weight:600;letter-spacing:-.015em}
+  .title em{font-family:"Source Serif 4",serif;font-style:italic;font-weight:400;color:var(--ink-2)}
+  .meta{font-size:12px;color:var(--ink-3);letter-spacing:.04em}
+  .meta b{color:var(--ink-2);font-weight:500}
+  .brief{margin-top:14px;font-size:13px;color:var(--ink-2);max-width:78ch;line-height:1.6}
+  .brief b{color:var(--ink);font-weight:500}
+  .controls{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .controls label{font-size:11px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+  .controls button{background:var(--bg-3);color:var(--ink-2);border:1px solid var(--rule);padding:7px 12px;font-family:inherit;font-size:12px;cursor:pointer;border-radius:0;transition:all .15s}
+  .controls button:hover{color:var(--ink);border-color:var(--ink-3)}
+  .controls button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .grid{padding:32px 40px;display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  .grid.zoom-1{grid-template-columns:1fr}
+  .grid.zoom-3{grid-template-columns:repeat(3,1fr)}
+  .card{display:flex;flex-direction:column;background:var(--bg-2);border:1px solid var(--rule);transition:border-color .2s}
+  .card:hover{border-color:var(--ink-3)}
+  .card-head{padding:16px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .card-tag{font-size:10px;color:var(--ink-3);letter-spacing:.18em;text-transform:uppercase}
+  .card-name{font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .card-name em{font-family:"Source Serif 4",serif;font-style:italic;font-weight:400;color:var(--ink-2);margin-left:6px}
+  .card-open{font-size:11px;color:var(--ink-3);letter-spacing:.04em;text-decoration:none;border:1px solid var(--rule);padding:5px 10px;transition:all .15s}
+  .card-open:hover{color:var(--ink);border-color:var(--ink-3)}
+  .frame-wrap{position:relative;background:#111;width:100%;aspect-ratio:16/11;overflow:hidden}
+  .frame-wrap iframe{position:absolute;top:0;left:0;width:200%;height:200%;transform:scale(.5);transform-origin:top left;border:0;background:#fff}
+  .grid.zoom-1 .frame-wrap{aspect-ratio:16/9}
+  .grid.zoom-1 .frame-wrap iframe{width:100%;height:100%;transform:none}
+  .grid.zoom-3 .frame-wrap{aspect-ratio:4/3}
+  .grid.zoom-3 .frame-wrap iframe{width:300%;height:300%;transform:scale(.333);transform-origin:top left}
+  .card-foot{padding:14px 20px 18px;border-top:1px solid var(--rule)}
+  .card-decision{font-size:12px;color:var(--ink-2);line-height:1.55;margin-bottom:10px}
+  .card-decision b{color:var(--ink);font-weight:500}
+  .card-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .ct{font-size:10px;color:var(--ink-3);background:var(--bg-3);padding:3px 7px;letter-spacing:.04em;border:1px solid var(--rule)}
+  .pick{position:relative;border-color:var(--accent)}
+  .pick::before{content:"PICK";position:absolute;top:-1px;left:-1px;background:var(--accent);color:var(--bg);font-size:9px;font-weight:600;padding:4px 8px;letter-spacing:.18em;z-index:2}
+  footer{padding:32px 40px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink-3);line-height:1.7}
+  footer b{color:var(--ink-2);font-weight:500}
+  .summary{margin-top:8px}
+  @media (max-width:1100px){.grid{grid-template-columns:1fr}.grid.zoom-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <div>
+      <div class="title">Kumba landing — <em>six directions</em></div>
+      <div class="meta"><b>Brief:</b> Expensive · Calm · Confident · Quietly warm. New Yorker in a hotel lobby, not a SaaS. Warmer than Bloomberg, more deliberate than Linear.</div>
+    </div>
+    <div class="meta"><b>6</b> variants · single landing page · joinkumba.com</div>
+  </div>
+  <div class="brief">
+    Each variant makes a distinctive visual decision — different type system, layout density, accent treatment, surface logic. Not six recolors. The current live page (dark <b>#0a0a0a</b>, Inter, single viewport) is the floor; every variant pushes past it warmer or more deliberately designed while holding restraint.
+  </div>
+  <div class="controls">
+    <label>View:</label>
+    <button data-zoom="2" class="active" onclick="setZoom(2,this)">Two-up</button>
+    <button data-zoom="3" onclick="setZoom(3,this)">Three-up</button>
+    <button data-zoom="1" onclick="setZoom(1,this)">Full width</button>
+    <span style="flex:1"></span>
+    <a class="card-open" href="https://joinkumba.com" target="_blank">Live site: joinkumba.com ↗</a>
+  </div>
+</header>
+
+<section class="grid zoom-2" id="grid">
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-tag">A · Editorial</div>
+        <div class="card-name">Editorial Folio <em>FT Weekend / Stripe Press</em></div>
+      </div>
+      <a class="card-open" href="variants/variant-a-editorial-folio.html" target="_blank">Open ↗</a>
+    </div>
+    <div class="frame-wrap"><iframe src="variants/variant-a-editorial-folio.html" loading="lazy"></iframe></div>
+    <div class="card-foot">
+      <p class="card-decision"><b>Distinctive choice:</b> Three-column editorial grid with a vertical issue rail, drop cap, oxblood accent, and a sidebar ledger. Treats the page as a printed magazine cover, not a website.</p>
+      <div class="card-tags"><span class="ct">Cream paper</span><span class="ct">Source Serif</span><span class="ct">3-col grid</span><span class="ct">Drop cap</span><span class="ct">Oxblood accent</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-tag">B · Aesop</div>
+        <div class="card-name">Quiet Luxury <em>hotel lobby restraint</em></div>
+      </div>
+      <a class="card-open" href="variants/variant-b-quiet-luxury.html" target="_blank">Open ↗</a>
+    </div>
+    <div class="frame-wrap"><iframe src="variants/variant-b-quiet-luxury.html" loading="lazy"></iframe></div>
+    <div class="card-foot">
+      <p class="card-decision"><b>Distinctive choice:</b> All lowercase, ultra-light Inter 300, single centered column, no buttons — only a rule-underlined input. Maximum air, minimum chrome. The hotel-lobby read.</p>
+      <div class="card-tags"><span class="ct">Off-white</span><span class="ct">Inter 300</span><span class="ct">Lowercase</span><span class="ct">No buttons</span><span class="ct">Centered</span></div>
+    </div>
+  </div>
+
+  <div class="card pick">
+    <div class="card-head">
+      <div>
+        <div class="card-tag">C · Members</div>
+        <div class="card-name">Members' Library <em>oxblood &amp; brass</em></div>
+      </div>
+      <a class="card-open" href="variants/variant-c-members-library.html" target="_blank">Open ↗</a>
+    </div>
+    <div class="frame-wrap"><iframe src="variants/variant-c-members-library.html" loading="lazy"></iframe></div>
+    <div class="card-foot">
+      <p class="card-decision"><b>Distinctive choice:</b> A bookplate. Cream stock, double-rule masthead, marginalia in serif italic, members' stamp rotated, ledger of figures. Performs in-group prestige without saying the word.</p>
+      <div class="card-tags"><span class="ct">Cream</span><span class="ct">Sectra/Garamond</span><span class="ct">Marginalia</span><span class="ct">Stamp</span><span class="ct">Ornaments</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-tag">D · Terminal</div>
+        <div class="card-name">Bloomberg, Warmed <em>amber on warm dark</em></div>
+      </div>
+      <a class="card-open" href="variants/variant-d-bloomberg-warmed.html" target="_blank">Open ↗</a>
+    </div>
+    <div class="frame-wrap"><iframe src="variants/variant-d-bloomberg-warmed.html" loading="lazy"></iframe></div>
+    <div class="card-foot">
+      <p class="card-decision"><b>Distinctive choice:</b> Split surface — warm-dark left (terminal feel, ticker, mono numerics) against a cream right panel (the membership desk). Speaks finance natively without going cold.</p>
+      <div class="card-tags"><span class="ct">Warm dark + cream</span><span class="ct">JetBrains Mono</span><span class="ct">Ticker</span><span class="ct">Split surface</span><span class="ct">Amber accent</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-tag">E · Letter</div>
+        <div class="card-name">The Letter <em>letterpress manuscript</em></div>
+      </div>
+      <a class="card-open" href="variants/variant-e-letterpress.html" target="_blank">Open ↗</a>
+    </div>
+    <div class="frame-wrap"><iframe src="variants/variant-e-letterpress.html" loading="lazy"></iframe></div>
+    <div class="card-foot">
+      <p class="card-decision"><b>Distinctive choice:</b> 580px sheet, manuscript width, drop-capped salutation, signed by Oba, debossed feel via dual text-shadow. Reads as a private letter, not a landing page.</p>
+      <div class="card-tags"><span class="ct">Single column</span><span class="ct">Cormorant Garamond</span><span class="ct">Letter form</span><span class="ct">Signed</span><span class="ct">Debossed</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-tag">F · Salon</div>
+        <div class="card-name">Salon Notice Board <em>moss &amp; ochre</em></div>
+      </div>
+      <a class="card-open" href="variants/variant-f-salon-board.html" target="_blank">Open ↗</a>
+    </div>
+    <div class="frame-wrap"><iframe src="variants/variant-f-salon-board.html" loading="lazy"></iframe></div>
+    <div class="card-foot">
+      <p class="card-decision"><b>Distinctive choice:</b> Heavy editorial sans (Inter Tight 700) at 120px, hairline rules forming a notice board, ledger row of figures, deep-moss action panel with ochre italic. Highest density, most "designed" surface.</p>
+      <div class="card-tags"><span class="ct">Inter Tight 700</span><span class="ct">Notice board grid</span><span class="ct">Moss + ochre</span><span class="ct">Discipline chips</span><span class="ct">Ledger row</span></div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div><b>Floor:</b> dark #0a0a0a, Inter, single viewport, minimal — at app/page.tsx, app/layout.tsx, app/globals.css.</div>
+  <div class="summary"><b>One-line picks:</b>
+    A) Editorial Folio — three-col magazine grid with marginalia and drop cap.
+    B) Quiet Luxury — lowercase Aesop restraint, centered, no buttons.
+    C) Members' Library — bookplate with cream stock, oxblood ink, members' stamp <i style="color:var(--accent)">(my pick)</i>.
+    D) Bloomberg, Warmed — split surface, ticker + mono numerics, amber accent on warm dark.
+    E) The Letter — letterpress manuscript signed by Oba, single 580px sheet.
+    F) Salon Notice Board — heavy Inter Tight at 120px, moss panel, ochre italic, ledger row.
+  </div>
+  <div class="summary"><b>Pick rationale:</b> C is the only variant that performs the brief's core trick in one move — it visually validates "you have arrived somewhere serious people are" (the bookplate, the stamp, the ledger of figures) while the cream stock and oxblood ink keep it warm and earned, not corporate. Bloomberg-cold is avoided by Garamond italics in the marginalia. On Deck-style in-group prestige is read at first glance.</div>
+</footer>
+
+<script>
+  function setZoom(z,btn){
+    const g=document.getElementById('grid');
+    g.classList.remove('zoom-1','zoom-2','zoom-3');
+    g.classList.add('zoom-'+z);
+    document.querySelectorAll('.controls button').forEach(b=>b.classList.toggle('active',b===btn));
+  }
+</script>
+</body>
+</html>

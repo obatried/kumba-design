@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kumba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#1c1714;
+    --ink:#ebe4d4;
+    --ink-2:#a89e8a;
+    --ink-3:#6e6555;
+    --rule:#332a22;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:.005em;overflow:hidden}
+  .frame{min-height:100vh;display:grid;grid-template-rows:auto 1fr;padding:48px 64px}
+  header{display:flex;justify-content:space-between;align-items:center}
+  .word{font-size:14px;font-weight:400;letter-spacing:.02em;text-transform:lowercase;color:var(--ink)}
+  main{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:640px;margin:0 auto;padding:80px 0}
+  .eyebrow{font-size:11px;text-transform:lowercase;letter-spacing:.32em;color:var(--ink-3);margin-bottom:60px;font-weight:400}
+  h1{font-size:46px;font-weight:300;line-height:1.18;letter-spacing:-.018em;color:var(--ink);max-width:14ch;margin:0 auto}
+  h1 .soft{color:var(--ink-2);font-weight:300}
+  .sub{margin-top:36px;font-size:15px;line-height:1.7;color:var(--ink-2);max-width:38ch;font-weight:400}
+  .form-line{margin-top:64px;display:flex;align-items:center;gap:0;width:100%;max-width:420px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+  .form-line input{flex:1;border:0;background:transparent;font-family:inherit;font-size:14px;color:var(--ink);outline:none;padding:6px 0}
+  .form-line input::placeholder{color:var(--ink-3);font-weight:400}
+  .form-line button{border:0;background:transparent;font-family:inherit;font-size:12px;color:var(--ink);text-transform:lowercase;letter-spacing:.04em;cursor:pointer;padding:6px 0}
+  .form-line button:hover{color:var(--ink-2)}
+  .saved{margin-top:64px;width:100%;max-width:420px;font-size:12px;text-transform:lowercase;letter-spacing:.32em;color:var(--ink);font-weight:400;text-align:left;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+  .terms{margin-top:14px;font-size:11px;color:var(--ink-3);max-width:420px;width:100%;text-align:left;letter-spacing:.01em}
+  .ribbon{position:fixed;top:0;left:0;right:0;height:1px;background:var(--rule)}
+  .ribbon-b{position:fixed;bottom:0;left:0;right:0;height:1px;background:var(--rule)}
+  @media (max-width:680px){
+    .frame{padding:24px}
+    h1{font-size:32px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition-duration:0ms !important;animation-duration:0ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<div class="frame">
+  <header>
+    <div class="word">kumba</div>
+  </header>
+
+  <main>
+    <div class="eyebrow">a working community · by invitation</div>
+    <h1>ai for people <span class="soft">who live in</span> excel.</h1>
+    <p class="sub">For analysts, associates, lawyers, and operators who want to use this without becoming someone they are not. Quiet room, working tools, weekly cadence. Founding rate, forty-nine a month.</p>
+
+    <form class="form-line" id="waitlist-form">
+      <input type="email" placeholder="email" required />
+      <button type="submit">request a seat</button>
+    </form>
+    <p class="terms">we open in waves. you will hear back within a week.</p>
+  </main>
+</div>
+<div class="ribbon-b"></div>
+<script>
+  (function(){
+    var KEY = 'kumba_queue_pos';
+    var form = document.getElementById('waitlist-form');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var current = parseInt(sessionStorage.getItem(KEY), 10);
+      if (isNaN(current)) {
+        current = 176;
+      } else {
+        current = current + (Math.floor(Math.random() * 3) + 1);
+      }
+      sessionStorage.setItem(KEY, String(current));
+      var saved = document.createElement('div');
+      saved.className = 'saved';
+      saved.textContent = 'saved · #' + current;
+      form.parentNode.replaceChild(saved, form);
+    });
+  })();
+</script>
+</body>
+</html>

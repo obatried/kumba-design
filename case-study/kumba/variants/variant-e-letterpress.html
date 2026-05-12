@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kumba — Variant E — The Letter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ebe2cf;
+    --paper-shadow:#d8ceb6;
+    --ink:#26211a;
+    --ink-2:#5a5044;
+    --ink-3:#8b8170;
+    --rule:#b6a98a;
+    --emboss:rgba(255,253,247,.7);
+    --press:rgba(38,33,26,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper-shadow)}
+  body{background:var(--paper);color:var(--ink);font-family:"Cormorant Garamond",Garamond,serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"onum","kern","liga"}
+  body{background-image:
+    radial-gradient(circle at 30% 20%,rgba(255,253,247,.4) 0%,transparent 40%),
+    radial-gradient(circle at 70% 80%,rgba(38,33,26,.04) 0%,transparent 40%),
+    repeating-linear-gradient(0deg,transparent 0,transparent 3px,rgba(38,33,26,.012) 3px,rgba(38,33,26,.012) 4px)}
+  .ui{font-family:"Inter",sans-serif;font-feature-settings:"ss01"}
+  .sheet{max-width:580px;margin:0 auto;padding:96px 56px 80px;min-height:100vh;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:80px;border-bottom:1px solid var(--rule);padding-bottom:18px}
+  .mark{font-family:"Cormorant Garamond",serif;font-size:18px;font-style:italic;font-weight:500;color:var(--ink);letter-spacing:.02em}
+  .date{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+  .salute{font-family:"Inter",sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);text-align:center;margin-bottom:36px}
+  h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:54px;line-height:1.08;letter-spacing:-.012em;color:var(--ink);text-align:center;text-shadow:1px 1px 0 var(--emboss),-1px -1px 0 var(--press);margin-bottom:14px}
+  h1 em{font-style:italic;color:var(--ink-2);font-weight:400}
+  .epi{text-align:center;font-style:italic;color:var(--ink-2);font-size:18px;margin-bottom:48px;letter-spacing:.005em}
+  .body{font-size:18px;line-height:1.7;color:var(--ink);max-width:48ch;margin:0 auto}
+  .body p{margin-bottom:18px}
+  .body p::first-letter{font-size:1em}
+  .body p:first-of-type::first-letter{font-family:"Cormorant Garamond",serif;font-size:3.6em;font-weight:500;float:left;line-height:.85;padding-right:10px;padding-top:6px;color:var(--ink)}
+  .sig{margin-top:36px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--ink);text-align:left}
+  .sig small{display:block;font-family:"Inter",sans-serif;font-style:normal;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-top:8px;font-feature-settings:"ss01"}
+  .ornament{text-align:center;color:var(--ink-3);font-size:14px;letter-spacing:1em;padding-left:1em;margin:48px 0 36px}
+  .reply{text-align:center}
+  .reply .lab{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px}
+  form{display:inline-flex;align-items:flex-end;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:8px;width:100%;max-width:420px}
+  input{flex:1;border:0;background:transparent;font-family:"Cormorant Garamond",serif;font-size:18px;font-style:italic;color:var(--ink);outline:none;padding:6px 0}
+  input::placeholder{color:var(--ink-3)}
+  button{border:0;background:transparent;font-family:"Cormorant Garamond",serif;font-size:16px;font-style:italic;color:var(--ink);cursor:pointer;padding:6px 0;letter-spacing:.01em}
+  button:hover{color:var(--ink-2)}
+  .ps{margin-top:48px;text-align:center;font-family:"Inter",sans-serif;font-size:11px;color:var(--ink-3);letter-spacing:.04em;font-style:normal}
+  .ps b{color:var(--ink-2);font-weight:500}
+  .ps em{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;color:var(--ink-2)}
+  .stamp{margin:0 auto 0;width:96px;height:96px;border:1.5px solid var(--ink-3);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink-3);transform:rotate(-6deg);opacity:.7;margin-top:32px}
+  .stamp .t1{font-family:"Inter",sans-serif;font-size:8px;letter-spacing:.22em;text-transform:uppercase}
+  .stamp .t2{font-family:"Cormorant Garamond",serif;font-size:18px;font-style:italic}
+  .stamp .t3{font-family:"Inter",sans-serif;font-size:8px;letter-spacing:.22em;text-transform:uppercase}
+  @media (max-width:680px){
+    .sheet{padding:48px 24px 40px}
+    h1{font-size:36px}
+    .top{margin-bottom:48px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <div class="mark">Kumba</div>
+    <div class="date">Spring · MMXXVI</div>
+  </div>
+
+  <div class="salute ui">A letter to the desk</div>
+
+  <h1>AI for people <em>who live in Excel.</em></h1>
+  <p class="epi">A small room. A short note. An open chair.</p>
+
+  <div class="body">
+    <p>You did everything right. Two years in. You can model a deal in your sleep, and you have not slept. The market has decided this AI thing matters, and the room you sit in has not yet decided what to do about it.</p>
+    <p>I am putting together a quiet community for the people the AI conversation has been talking past. Analysts. Associates. Lawyers. Operators. The ones already trusted with real work. We meet weekly. We share what we run. No one is selling you a course.</p>
+    <p>Founding seats are forty-nine a month. Admittance in waves. If this is your tone, leave a note below and I will write back within the week.</p>
+  </div>
+
+  <div class="sig">— Oba<small>The Warm Intro · Stanford GSB deferred</small></div>
+
+  <div class="ornament">· · ·</div>
+
+  <div class="reply">
+    <div class="lab ui">Reply with your work address</div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Yours, received.'">
+      <input type="email" placeholder="you@firm.com" required />
+      <button type="submit">Send reply</button>
+    </form>
+  </div>
+
+  <div class="stamp">
+    <div class="t1">Founding</div>
+    <div class="t2">$49</div>
+    <div class="t3">Per month</div>
+  </div>
+
+  <p class="ps"><b>P.S.</b> &nbsp; <em>If you came from the newsletter, you already know the room.</em></p>
+</div>
+</body>
+</html>

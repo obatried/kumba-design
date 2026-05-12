@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kumba — Variant D — Terminal, Warmed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a1612;
+    --bg-2:#221d18;
+    --paper:#e8dfce;
+    --paper-2:#d4c8af;
+    --ink:#f4ecd8;
+    --ink-2:#b8ac90;
+    --ink-3:#807760;
+    --amber:#d4a142;
+    --green:#8aa66f;
+    --rule:#3d362d;
+    --rule-2:#524938;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-feature-settings:"tnum"}
+  .ticker{background:var(--bg-2);border-bottom:1px solid var(--rule-2);padding:8px 0;overflow:hidden;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-2);letter-spacing:.04em}
+  .ticker-track{display:inline-flex;gap:48px;animation:scroll 40s linear infinite;padding-left:24px}
+  .ticker span b{color:var(--amber);font-weight:500}
+  .ticker span u{color:var(--green);text-decoration:none;font-weight:500}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  header{padding:20px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule-2)}
+  .word{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink);letter-spacing:.02em}
+  .word b{color:var(--amber);font-weight:500}
+  .head-meta{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3);display:flex;gap:24px}
+  .head-meta b{color:var(--ink-2);font-weight:400}
+  .grid{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 110px)}
+  .left{padding:64px 56px 48px;border-right:1px solid var(--rule-2);display:flex;flex-direction:column;justify-content:space-between}
+  .right{background:var(--paper);color:#2a241c;padding:64px 56px 48px;display:flex;flex-direction:column;justify-content:space-between}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:32px}
+  .tag::before{content:"▸ ";color:var(--ink-3)}
+  h1{font-family:"Inter",sans-serif;font-size:64px;font-weight:500;line-height:1.04;letter-spacing:-.022em;color:var(--ink)}
+  h1 .accent{color:var(--amber);font-weight:500}
+  h1 .mono{font-family:"JetBrains Mono",monospace;font-weight:400;letter-spacing:-.04em}
+  .lede{margin-top:28px;font-size:17px;line-height:1.6;color:var(--ink-2);max-width:38ch}
+  .stats{margin-top:auto;padding-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--rule-2)}
+  .stats .cell{padding:18px 0}
+  .stats .num{font-family:"JetBrains Mono",monospace;font-size:28px;color:var(--amber);font-weight:400;line-height:1;font-feature-settings:"tnum"}
+  .stats .lab{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-top:8px}
+  .right .tag{color:#7a2a28}
+  .right .tag::before{color:#a89378}
+  .right h2{font-family:"Inter",sans-serif;font-size:24px;font-weight:500;line-height:1.3;color:#2a241c;margin-bottom:18px;letter-spacing:-.01em}
+  .right .who{font-size:14px;line-height:1.65;color:#5a4f3e;margin-bottom:32px;max-width:42ch}
+  .right ul{list-style:none;border-top:1px solid #c9bd9f}
+  .right li{padding:14px 0;border-bottom:1px solid #c9bd9f;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#3a3225}
+  .right li .k{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7a6e54}
+  .right li .v{font-family:"JetBrains Mono",monospace;font-size:13px;color:#2a241c;font-feature-settings:"tnum"}
+  form{margin-top:36px;display:flex;border:1px solid #2a241c;background:transparent}
+  form input{flex:1;border:0;background:transparent;padding:16px 18px;font-family:"JetBrains Mono",monospace;font-size:13px;color:#2a241c;outline:none}
+  form input::placeholder{color:#7a6e54}
+  form button{border:0;background:#2a241c;color:var(--paper);padding:0 24px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+  form button:hover{background:#7a2a28}
+  .right .note{margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.04em;color:#7a6e54}
+  footer{background:var(--bg-2);border-top:1px solid var(--rule-2);padding:14px 40px;display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-3);letter-spacing:.04em}
+  footer b{color:var(--ink-2);font-weight:400}
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .left,.right{padding:32px 24px}
+    .left{border-right:0;border-bottom:1px solid var(--rule-2)}
+    h1{font-size:38px}
+    header{padding:16px 24px}
+    .head-meta{display:none}
+    footer{padding:12px 24px;flex-direction:column;gap:6px}
+  }
+</style>
+</head>
+<body>
+<div class="ticker">
+  <div class="ticker-track">
+    <span>KUMBA <b>$49.00</b> <u>+0.00</u> founding rate</span>
+    <span>WAITLIST <b>OPEN</b></span>
+    <span>NEWSLETTER <b>15,000</b> readers</span>
+    <span>SOCIALS <b>100,000+</b></span>
+    <span>FOUNDER <b>OBA</b> ex-finance · GSB</span>
+    <span>COHORT <b>SPRING 2026</b></span>
+    <span>KUMBA <b>$49.00</b> <u>+0.00</u> founding rate</span>
+    <span>WAITLIST <b>OPEN</b></span>
+    <span>NEWSLETTER <b>15,000</b> readers</span>
+    <span>SOCIALS <b>100,000+</b></span>
+    <span>FOUNDER <b>OBA</b> ex-finance · GSB</span>
+    <span>COHORT <b>SPRING 2026</b></span>
+  </div>
+</div>
+
+<header>
+  <div class="word">KUMBA<b>·</b>WORKING ROOM</div>
+  <div class="head-meta">
+    <div>SESSION <b>OPEN</b></div>
+    <div>VOL <b>I</b></div>
+    <div>RATE <b>$49.00</b></div>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="left">
+    <div>
+      <div class="tag">CHARTER · 001 · For analysts who live in Excel</div>
+      <h1>AI for the people <span class="accent">already</span> doing the work.</h1>
+      <p class="lede">A small working community for non-engineers in finance, consulting, and law. Weekly cadence. Real workflows from people who own the model in production at their firm. No prompt-bro nonsense.</p>
+    </div>
+    <div class="stats">
+      <div class="cell">
+        <div class="num">15K</div>
+        <div class="lab">Newsletter</div>
+      </div>
+      <div class="cell">
+        <div class="num">100K+</div>
+        <div class="lab">Across socials</div>
+      </div>
+      <div class="cell">
+        <div class="num">$49</div>
+        <div class="lab">Founding / mo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div>
+      <div class="tag">MEMBERSHIP · DESK ASSIGNMENT</div>
+      <h2>Reserve a seat at the founding rate.</h2>
+      <p class="who">Built for the people the AI conversation forgot. The IB analyst at 11pm. The MBB consultant on the runway. The fifth-year associate who never agreed to be a coder. Find your shape.</p>
+      <ul>
+        <li><span class="k">Cohort</span><span class="v">Spring 2026</span></li>
+        <li><span class="k">Format</span><span class="v">Weekly · async</span></li>
+        <li><span class="k">Rate</span><span class="v">$49.00 / mo</span></li>
+        <li><span class="k">Access</span><span class="v">In waves</span></li>
+      </ul>
+      <form onsubmit="event.preventDefault();this.querySelector('button').textContent='ADDED'">
+        <input type="email" placeholder="you@firm.com" required />
+        <button type="submit">REQUEST SEAT</button>
+      </form>
+      <p class="note">RESPONSE WITHIN 7 DAYS · DECLINES INCLUDED</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>KUMBA <b>·</b> FROM OBA <b>·</b> THE WARM INTRO</div>
+  <div>BUILT THEDEFERREDMBA.COM <b>·</b> STANFORD GSB DEFERRED</div>
+</footer>
+</body>
+</html>
